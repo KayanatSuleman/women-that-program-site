@@ -559,3 +559,38 @@ a {
     border-radius: 20px;
   }
 }
+
+
+/* CODING QUIZ SECTION */
+#coding-quiz {
+  position: relative;
+  overflow: hidden;
+}
+
+#coding-quiz::before {
+  content: "QUIZ";
+  position: absolute;
+  top: 40px;
+  right: -20px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 12vw, 10rem);
+  font-weight: 700;
+  color: rgba(184, 105, 82, 0.07);
+  letter-spacing: -0.06em;
+  pointer-events: none;
+}
+
+#coding-quiz .box {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#coding-quiz .box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-strong);
+}
+
+#coding-quiz .quiz-buttons {
+  justify-content: center;
+  margin-top: 2rem;
+}
+

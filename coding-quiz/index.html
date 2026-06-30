@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Your Coding Type? — Women That Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#221A2E;
+    --muted:#6E6480;
+    --paper:#F4F1FA;
+    --surface:#FFFFFF;
+    --line:#E7E0F0;
+    --pink:#E8456B;
+    --pink-soft:#FCE7EE;
+    --teal:#149E89;
+    --teal-soft:#DDF4EF;
+    --plum:#5B3E84;
+    --plum-soft:#ECE4F7;
+    --gold:#E2920B;
+    --gold-soft:#FBEED3;
+    --blue:#2D6FE0;
+    --blue-soft:#E2ECFD;
+    --shadow:0 10px 40px -16px rgba(50,27,74,.35);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    padding:24px 16px 64px;
+    min-height:100vh;
+  }
+  .wrap{max-width:620px;margin:0 auto}
+
+  /* ---------- shared bits ---------- */
+  .eyebrow{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--pink);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;
+    font-size:clamp(2rem,8vw,3.1rem);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  .lede{font-size:1.06rem;color:var(--muted);max-width:46ch}
+
+  .btn{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    border:none;
+    cursor:pointer;
+    border-radius:999px;
+    padding:15px 30px;
+    background:var(--ink);
+    color:#fff;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+  .btn.pink{background:var(--pink)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--ink)}
+
+  /* ---------- start card ---------- */
+  .card{
+    background:var(--surface);
+    border-radius:24px;
+    padding:38px 30px;
+    box-shadow:var(--shadow);
+  }
+  .start .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 30px}
+  .chip{
+    font-size:.8rem;font-weight:600;
+    background:var(--plum-soft);color:var(--plum);
+    padding:6px 13px;border-radius:999px;
+  }
+  .meta{margin-top:18px;font-size:.85rem;color:var(--muted)}
+
+  /* ---------- progress ---------- */
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .pcount{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;font-size:.85rem;color:var(--muted);
+    white-space:nowrap;
+  }
+  .track{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));
+    border-radius:999px;transition:width .35s cubic-bezier(.4,0,.2,1)}
+
+  /* ---------- question ---------- */
+  .qnum{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;color:var(--pink);font-size:.8rem;
+    letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;
+  }
+  .qtext{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;font-size:1.5rem;line-height:1.18;
+    letter-spacing:-.01em;margin-bottom:22px;
+  }
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{
+    text-align:left;
+    font-family:'Inter',sans-serif;
+    font-size:1rem;font-weight:500;
+    background:var(--surface);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 18px;
+    cursor:pointer;
+    display:flex;align-items:center;gap:14px;
+    transition:border-color .12s, background .12s, transform .12s;
+    color:var(--ink);
+  }
+  .opt:hover{border-color:var(--pink);background:var(--pink-soft);transform:translateX(3px)}
+  .opt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+  .opt .em{font-size:1.4rem;line-height:1;flex-shrink:0}
+  .back{margin-top:22px;background:none;border:none;color:var(--muted);
+    font-weight:600;cursor:pointer;font-size:.9rem;padding:6px 0}
+  .back:hover{color:var(--ink)}
+  .back:disabled{opacity:.3;cursor:default}
+
+  /* ---------- result ---------- */
+  .result-emoji{font-size:3.4rem;line-height:1;margin-bottom:12px}
+  .result-kicker{font-weight:600;color:var(--muted);font-size:.92rem;margin-bottom:4px}
+  .result-name{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;font-size:clamp(1.8rem,6vw,2.5rem);
+    line-height:1.05;letter-spacing:-.02em;margin-bottom:14px;
+  }
+  .quote{font-style:italic;color:var(--ink);font-size:1.1rem;margin-bottom:16px}
+  .desc{color:var(--muted);margin-bottom:24px}
+  .sect-label{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+    font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--pink);margin-bottom:12px;
+  }
+  .roles{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+  .role{
+    font-weight:600;font-size:.92rem;
+    background:var(--teal-soft);color:var(--teal);
+    padding:9px 15px;border-radius:999px;
+  }
+  .day{
+    background:var(--paper);border-radius:var(--radius);
+    padding:16px 18px;margin-bottom:26px;font-size:.96rem;
+  }
+  .day b{font-weight:700}
+  .blend{
+    border-top:1px solid var(--line);padding-top:22px;margin-bottom:28px;
+  }
+  .blend p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+  .blend-row{display:flex;flex-wrap:wrap;gap:9px}
+  .blend-chip{
+    display:flex;align-items:center;gap:7px;font-weight:600;font-size:.9rem;
+    background:var(--plum-soft);color:var(--plum);padding:8px 14px;border-radius:999px;
+  }
+  .result-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  .fade{animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+  @media (max-width:480px){
+    .card{padding:28px 20px}
+    .btn{width:100%}
+    .result-actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ----------------------------- RESULTS ----------------------------- */
+const TYPES = {
+  creative:{emoji:"🎨",name:"The Creative Problem Solver",accent:"--pink",
+    quote:"“I like making things look good and creating experiences people enjoy.”",
+    desc:"For you, code is just another creative tool — instead of paint or Photoshop, you're making interactive things people get to use. The aesthetic and the feel matter to you as much as whether it works.",
+    roles:["Front-End Developer","UX Engineer","Creative Technologist","Game Developer"],
+    day:"Designing animations, building beautiful websites, and making things feel good to use."},
+  logical:{emoji:"🧩",name:"The Logical Puzzle Solver",accent:"--blue",
+    quote:"“I love figuring things out.”",
+    desc:"You're motivated by finding the right answer and you'll happily sit with a tricky problem until it cracks. Sudoku, escape rooms, that satisfying click when it all fits — code is full of exactly that.",
+    roles:["Software Engineer","Back-End Developer","Cybersecurity Engineer","DevOps Engineer"],
+    day:"Fixing bugs, designing systems, and solving the kind of puzzle that has a clean answer."},
+  people:{emoji:"🤝",name:"The People Person",accent:"--gold",
+    quote:"“I like helping people — and I'm good with them.”",
+    desc:"Everyone assumes coding is solitary, but loads of tech jobs are mostly about people: understanding what they need and explaining ideas clearly. You'd spend as much time talking as typing.",
+    roles:["UX Engineer","Solutions Engineer","Developer Advocate","Product Engineer"],
+    day:"Talking to users and designers, then building the thing that actually solves their problem."},
+  data:{emoji:"📈",name:"The Data Detective",accent:"--teal",
+    quote:"“I love spotting patterns other people miss.”",
+    desc:"You notice trends, you like evidence, and you enjoy solving mysteries with numbers. Code lets you dig insights out of huge piles of data nobody else can make sense of.",
+    roles:["Data Scientist","Data Engineer","AI Engineer","Quantitative Developer"],
+    day:"Hunting for the story hidden inside a mountain of data — and proving you're right."},
+  curious:{emoji:"🔬",name:"The Curious Researcher",accent:"--plum",
+    quote:"“I always wonder how things work — and I never stop learning.”",
+    desc:"You'll happily fall down a rabbit hole for hours just to understand something. Tech changes constantly, which would bore some people and thrill you — there's always a new thing to figure out.",
+    roles:["AI Engineer","Machine Learning Engineer","Robotics Engineer","Research Engineer"],
+    day:"Reading, experimenting, and working on the kind of problem nobody's fully solved yet."},
+  builder:{emoji:"🛠️",name:"The Builder",accent:"--blue",
+    quote:"“I like making things that actually work.”",
+    desc:"LEGO, DIY, building something from scratch — you're happiest when you can point at a thing and say 'I made that.' Code is the ultimate set of building blocks for exactly that feeling.",
+    roles:["Software Engineer","Mobile App Developer","Embedded Systems Engineer","Robotics Engineer"],
+    day:"Turning an idea into a real, working thing that people can pick up and use."},
+  impact:{emoji:"🌍",name:"The Impact Maker",accent:"--teal",
+    quote:"“I want my work to make a difference.”",
+    desc:"You're driven by purpose more than the tech itself — health, climate, education, accessibility, fairness. Code becomes a powerful way to fix real problems in the world.",
+    roles:["Health Tech Developer","EdTech Developer","Civic Tech Engineer","Accessibility Engineer"],
+    day:"Building tools that make life genuinely better or fairer for real people."},
+  playful:{emoji:"🎮",name:"The Playful Creator",accent:"--pink",
+    quote:"“I love games, stories and worlds you can step into.”",
+    desc:"You're imaginative and you like entertaining people. Code becomes another medium for creativity — somewhere to build worlds, characters and experiences that didn't exist before.",
+    roles:["Game Developer","AR/VR Developer","Creative Technologist","Front-End Developer"],
+    day:"Building games and interactive worlds, and making them genuinely fun."},
+  bigidea:{emoji:"🚀",name:"The Big Idea Person",accent:"--gold",
+    quote:"“I have loads of ideas for apps and businesses.”",
+    desc:"You're forever thinking 'someone should make an app that…' or 'this could work so much better.' You'd rather build a whole thing from scratch than tweak someone else's — and you think about how it reaches people.",
+    roles:["Full-Stack Developer","Startup Founder","Product Engineer","Fintech Developer"],
+    day:"Building a complete product from a blank page — and figuring out who it's for."},
+  wordsmith:{emoji:"✍️",name:"The Wordsmith",accent:"--plum",
+    quote:"“I love explaining things clearly — and I'm into how language works.”",
+    desc:"You like words as much as logic: making complicated things make sense, and noticing how language is put together. Hugely underrated in tech — and the human side of AI is literally teaching machines to understand language.",
+    roles:["Developer Advocate","Technical Writer","NLP / AI Engineer","Conversational AI Designer"],
+    day:"Making something confusing feel simple — or teaching an AI what people actually mean.",},
+  architect:{emoji:"🏛️",name:"The Big-Picture Architect",accent:"--blue",
+    quote:"“I like seeing how all the pieces fit together.”",
+    desc:"You think in systems, not just details. You'd rather plan how the whole thing should be structured than rush in — and you care about it still working when it gets big.",
+    roles:["Software Architect","Cloud Architect","Platform Engineer","Systems Designer"],
+    day:"Designing how a big system fits together so it doesn't fall apart as it grows."},
+  thrill:{emoji:"⚡",name:"The Thrill Seeker",accent:"--pink",
+    quote:"“I like high-pressure challenges.”",
+    desc:"Fast decisions, a bit of competition, a real-time problem to crack — that's where you come alive. Plenty of tech roles are exactly this: urgent, high-stakes, and never boring.",
+    roles:["Cybersecurity","Site Reliability Engineer","Quant Finance Developer","Incident Response"],
+    day:"Solving urgent, high-stakes problems while the clock is ticking — and loving it."}
+};
+
+/* ----------------------------- QUESTIONS -----------------------------
+   each option awards points to one or two type keys */
+const Q = [
+  {q:"Free Saturday afternoon, nothing planned. You drift towards…",
+   a:[
+    {t:"Making something — art, a playlist, editing a video",em:"🎨",s:{creative:2,playful:1}},
+    {t:"A proper puzzle: a game, a riddle, a tricky level",em:"🧩",s:{logical:2,thrill:1}},
+    {t:"Seeing friends or organising a plan with people",em:"🤝",s:{people:2}},
+    {t:"Falling down a Wikipedia / YouTube rabbit hole",em:"🔬",s:{curious:2,data:1}},
+    {t:"Building or fixing something with your hands",em:"🛠️",s:{builder:2}},
+   ]},
+  {q:"Group project. Which job do you instinctively grab?",
+   a:[
+    {t:"Making it look good and presenting it well",em:"✨",s:{creative:2}},
+    {t:"Keeping everyone on track and the plan together",em:"📋",s:{architect:1,people:1,bigidea:1}},
+    {t:"Doing the research and getting the facts right",em:"📚",s:{curious:1,data:2}},
+    {t:"Writing it up so it actually makes sense",em:"✍️",s:{wordsmith:2}},
+    {t:"Coming up with the big idea everyone runs with",em:"💡",s:{bigidea:2}},
+   ]},
+  {q:"Which of these would feel the most satisfying?",
+   a:[
+    {t:"Cracking a problem nobody else could",em:"🧩",s:{logical:2}},
+    {t:"Pointing at a finished thing: 'I made that'",em:"🛠️",s:{builder:2,bigidea:1}},
+    {t:"Spotting the pattern hidden in the mess",em:"📈",s:{data:2}},
+    {t:"Knowing your work helped real people",em:"🌍",s:{impact:2}},
+    {t:"Pulling off something under real pressure",em:"⚡",s:{thrill:2}},
+   ]},
+  {q:"What kind of compliment means the most to you?",
+   a:[
+    {t:"'That's so beautifully made.'",em:"🎨",s:{creative:2}},
+    {t:"'How did you even figure that out?'",em:"🧠",s:{logical:1,curious:1}},
+    {t:"'You explained that so clearly.'",em:"✍️",s:{wordsmith:2,people:1}},
+    {t:"'You really thought of everything.'",em:"🏛️",s:{architect:2}},
+    {t:"'That actually made a difference.'",em:"🌍",s:{impact:2}},
+   ]},
+  {q:"Pick the school subject you'd happily do MORE of:",
+   a:[
+    {t:"Art / Design / Drama",em:"🎭",s:{creative:1,playful:2}},
+    {t:"Maths",em:"➗",s:{logical:2,data:1}},
+    {t:"Science",em:"🔬",s:{curious:2}},
+    {t:"English / Languages",em:"📖",s:{wordsmith:2}},
+    {t:"Business / Economics",em:"📊",s:{bigidea:2,data:1}},
+   ]},
+  {q:"A problem lands in front of you. Your first instinct is to…",
+   a:[
+    {t:"Sketch out an idea for how it could look",em:"✏️",s:{creative:2}},
+    {t:"Break it into logical steps",em:"🪜",s:{logical:2}},
+    {t:"Map how the whole thing fits together first",em:"🗺️",s:{architect:2}},
+    {t:"Ask the people affected what they actually need",em:"🗣️",s:{people:2,impact:1}},
+    {t:"Just start building and adjust as you go",em:"🔨",s:{builder:2,bigidea:1}},
+   ]},
+  {q:"What do friends actually come to you for?",
+   a:[
+    {t:"Your taste — outfits, playlists, what looks good",em:"🎨",s:{creative:2}},
+    {t:"Advice and a good listener",em:"🤝",s:{people:2}},
+    {t:"Help understanding something confusing",em:"✍️",s:{wordsmith:2,curious:1}},
+    {t:"Random facts and 'wait, how does that work?'",em:"🔬",s:{curious:2}},
+    {t:"Organising the group trip / the plan",em:"📋",s:{architect:1,bigidea:1,people:1}},
+   ]},
+  {q:"What frustrates you the MOST?",
+   a:[
+    {t:"Something that works but looks/feels horrible",em:"🎨",s:{creative:2}},
+    {t:"A problem with no clear right answer",em:"🧩",s:{logical:2}},
+    {t:"Doing the exact same thing every single day",em:"🌱",s:{curious:2,thrill:1}},
+    {t:"A messy plan with no structure",em:"🏛️",s:{architect:2}},
+    {t:"Pointless work that helps no one",em:"🌍",s:{impact:2}},
+   ]},
+  {q:"You're handed a completely blank canvas. You…",
+   a:[
+    {t:"Dream up a whole new app or business",em:"🚀",s:{bigidea:2}},
+    {t:"Build a game or a little world to explore",em:"🎮",s:{playful:2}},
+    {t:"Make something genuinely useful for people",em:"🌍",s:{impact:1,builder:1}},
+    {t:"Design how every piece will connect",em:"🏛️",s:{architect:2}},
+    {t:"Experiment until something interesting happens",em:"🔬",s:{curious:1,creative:1}},
+   ]},
+  {q:"Which would you watch / read for fun?",
+   a:[
+    {t:"A documentary that explains how something works",em:"🔬",s:{curious:2}},
+    {t:"A true-crime or detective mystery",em:"🕵️",s:{data:2,logical:1}},
+    {t:"Something about a startup or a big idea",em:"🚀",s:{bigidea:2}},
+    {t:"A game stream or behind-the-scenes of a game",em:"🎮",s:{playful:2}},
+    {t:"Something fast and tense — a thriller",em:"⚡",s:{thrill:2}},
+   ]},
+  {q:"Be honest — which is most you?",
+   a:[
+    {t:"'I get bored fast, I always want something new'",em:"🌱",s:{curious:2,thrill:1}},
+    {t:"'I love a deadline and a bit of pressure'",em:"⚡",s:{thrill:2}},
+    {t:"'I want to understand the whole picture'",em:"🏛️",s:{architect:2}},
+    {t:"'I just want to help people'",em:"🤝",s:{people:1,impact:1}},
+    {t:"'I'm always pitching ideas to people'",em:"💡",s:{bigidea:2}},
+   ]},
+  {q:"In ten years, you'd love a job where you mostly…",
+   a:[
+    {t:"Design and create things people love using",em:"🎨",s:{creative:2}},
+    {t:"Solve hard technical problems",em:"🧩",s:{logical:2}},
+    {t:"Work closely with people every day",em:"🤝",s:{people:2}},
+    {t:"Make discoveries and learn constantly",em:"🔬",s:{curious:2}},
+    {t:"Build your own thing from the ground up",em:"🚀",s:{bigidea:1,builder:1}},
+   ]},
+];
+
+/* ----------------------------- ENGINE ----------------------------- */
+const app = document.getElementById('app');
+let step = -1;           // -1 start, 0..Q.length-1 questions, 'result'
+const answers = [];      // chosen option index per question
+
+function setVar(el, name, val){ el.style.setProperty(name, val); }
+
+function render(){
+  if(step === -1) return renderStart();
+  if(step === 'result') return renderResult();
+  return renderQuestion();
+}
+
+function renderStart(){
+  app.innerHTML = `
+    <div class="card start fade">
+      <div class="eyebrow">Women That Program</div>
+      <h1>What's your coding type?</h1>
+      <p class="lede">There's no single kind of person who codes. Answer 12 quick questions and find out which path might fit you — whatever you're already good at.</p>
+      <div class="badge-row">
+        <span class="chip">🎨 Creative</span>
+        <span class="chip">🧩 Logical</span>
+        <span class="chip">🤝 Social</span>
+        <span class="chip">🌍 Purpose-driven</span>
+        <span class="chip">+ 8 more</span>
+      </div>
+      <button class="btn pink" id="startBtn">Start the quiz →</button>
+      <p class="meta">Takes about 3 minutes · no right answers</p>
+    </div>`;
+  document.getElementById('startBtn').onclick = () => { step = 0; render(); };
+}
+
+function renderQuestion(){
+  const item = Q[step];
+  const pct = Math.round((step)/Q.length*100);
+  app.innerHTML = `
+    <div class="top">
+      <span class="pcount">${step+1} / ${Q.length}</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <div class="card fade">
+      <div class="qnum">Question ${step+1}</div>
+      <div class="qtext">${item.q}</div>
+      <div class="opts" id="opts"></div>
+      <button class="back" id="back" ${step===0?'disabled':''}>← Back</button>
+    </div>`;
+  const opts = document.getElementById('opts');
+  item.a.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `<span class="em">${o.em}</span><span>${o.t}</span>`;
+    b.onclick = () => choose(i);
+    opts.appendChild(b);
+  });
+  document.getElementById('back').onclick = () => { if(step>0){ step--; answers.pop(); render(); } };
+  requestAnimationFrame(()=>{ document.getElementById('fill').style.width = pct + '%'; });
+}
+
+function choose(i){
+  answers[step] = i;
+  if(step < Q.length-1){ step++; render(); }
+  else { step = 'result'; render(); }
+}
+
+function tally(){
+  const score = {};
+  Object.keys(TYPES).forEach(k => score[k]=0);
+  answers.forEach((ai, qi) => {
+    const s = Q[qi].a[ai].s;
+    for(const k in s) score[k] += s[k];
+  });
+  return Object.entries(score).sort((a,b)=>b[1]-a[1]);
+}
+
+function renderResult(){
+  const ranked = tally();
+  const winKey = ranked[0][0];
+  const t = TYPES[winKey];
+  const runners = ranked.slice(1,3).filter(r=>r[1]>0).map(r=>TYPES[r[0]]);
+
+  const accent = t.accent;
+  app.innerHTML = `
+    <div class="card fade" id="resCard">
+      <div class="result-emoji">${t.emoji}</div>
+      <div class="result-kicker">Your coding type is…</div>
+      <div class="result-name" id="rname">${t.name}</div>
+      <p class="quote">${t.quote}</p>
+      <p class="desc">${t.desc}</p>
+
+      <div class="sect-label">You'd be brilliant as</div>
+      <div class="roles">${t.roles.map(r=>`<span class="role">${r}</span>`).join('')}</div>
+
+      <div class="day"><b>A typical day might involve:</b> ${t.day}</div>
+
+      ${runners.length?`
+      <div class="blend">
+        <p>But nobody's just one type — that's the whole point. You also lean towards:</p>
+        <div class="blend-row">
+          ${runners.map(r=>`<span class="blend-chip">${r.emoji} ${r.name.replace('The ','')}</span>`).join('')}
+        </div>
+      </div>`:''}
+
+      <div class="result-actions">
+        <button class="btn pink" id="again">Take it again ↺</button>
+        <button class="btn ghost" id="all">See all the types</button>
+      </div>
+    </div>`;
+
+  // colour the result name + role chips to match the type's accent
+  const card = document.getElementById('resCard');
+  const av = getComputedStyle(document.documentElement).getPropertyValue(accent);
+  document.getElementById('rname').style.color = av;
+  card.querySelectorAll('.role').forEach(r=>{
+    r.style.background = av.trim() + '1A'; // ~10% alpha
+    r.style.color = av;
+  });
+
+  document.getElementById('again').onclick = () => { step=-1; answers.length=0; render(); };
+  document.getElementById('all').onclick = renderAll;
+}
+
+function renderAll(){
+  app.innerHTML = `
+    <div class="card fade">
+      <div class="eyebrow">Women That Program</div>
+      <h1 style="font-size:clamp(1.6rem,6vw,2.4rem)">All 12 coding types</h1>
+      <div id="grid" style="margin-top:24px;display:flex;flex-direction:column;gap:14px"></div>
+      <button class="btn ghost" id="back2" style="margin-top:26px">← Back to my result</button>
+    </div>`;
+  const grid = document.getElementById('grid');
+  Object.values(TYPES).forEach(t=>{
+    const av = getComputedStyle(document.documentElement).getPropertyValue(t.accent).trim();
+    const row = document.createElement('div');
+    row.style.cssText = `display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px`;
+    row.innerHTML = `<span style="font-size:1.6rem">${t.emoji}</span>
+      <div><div style="font-family:'Bricolage Grotesque';font-weight:700;color:${av}">${t.name}</div>
+      <div style="font-size:.9rem;color:var(--muted);margin-top:2px">${t.roles.slice(0,3).join(' · ')}</div></div>`;
+    grid.appendChild(row);
+  });
+  document.getElementById('back2').onclick = () => { step='result'; render(); };
+}
+
+render();
+</script>
+</body>
+</html>
